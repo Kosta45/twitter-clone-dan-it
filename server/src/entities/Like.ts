@@ -18,9 +18,9 @@ export class Like {
   @CreateDateColumn()
   createdAt!: Date;
 
-  @ManyToOne(() => User, (user) => user.likes)
+  @ManyToOne(() => User, (user) => user.likes, { nullable: false })
   user!: Relation<User>;
 
-  @ManyToOne(() => Post, (post) => post.likes)
+  @ManyToOne(() => Post, (post) => post.likes, { nullable: false })
   post!: Relation<Post>;
 }

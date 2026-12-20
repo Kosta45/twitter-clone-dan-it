@@ -31,7 +31,7 @@ export class User {
   @Column({ type: "varchar", length: 100 })
   lastName!: string;
 
-  @Column({ type: "varchar" })
+  @Column({ type: "varchar", nullable: true })
   avatar!: string | null;
 
   @CreateDateColumn()

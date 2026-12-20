@@ -10,7 +10,7 @@ import {
 import { User } from "./User.js";
 
 @Unique(["follower", "following"])
-@Entity("followings")
+@Entity("follows")
 export class Follow {
   @PrimaryGeneratedColumn()
   id!: number;
@@ -18,9 +18,9 @@ export class Follow {
   @CreateDateColumn()
   createdAt!: Date;
 
-  @ManyToOne(() => User, (user) => user.followings)
+  @ManyToOne(() => User, (user) => user.followings, { nullable: false })
   follower!: Relation<User>;
 
-  @ManyToOne(() => User, (user) => user.followers)
+  @ManyToOne(() => User, (user) => user.followers, { nullable: false })
   following!: Relation<User>;
 }

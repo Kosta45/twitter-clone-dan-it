@@ -24,7 +24,7 @@ export class Post {
   @Column({ type: "varchar", length: 280 })
   text!: string;
 
-  @Column({ type: "varchar" })
+  @Column({ type: "varchar", nullable: true })
   imageUrl!: string | null;
 
   @CreateDateColumn()
