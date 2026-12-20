@@ -20,7 +20,7 @@ const AppDataSource = new DataSource({
   synchronize: false,
   logging: true,
   entities: [User, Post, Like, Follow],
-  migrations: [],
+  migrations: ["src/migrations/*.ts"],
   migrationsTableName: "migrations",
 });
 
