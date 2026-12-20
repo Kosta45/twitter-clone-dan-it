@@ -25,13 +25,13 @@ export class User {
   @Column({ type: "varchar", length: 255 })
   passwordHash!: string;
 
-  @Column({})
+  @Column({ type: "varchar", length: 100 })
   firstName!: string;
 
-  @Column({})
+  @Column({ type: "varchar", length: 100 })
   lastName!: string;
 
-  @Column({})
+  @Column({ type: "varchar" })
   avatar!: string | null;
 
   @CreateDateColumn()
