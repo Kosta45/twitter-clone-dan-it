@@ -25,11 +25,11 @@ export class User {
   @Column({ type: "varchar", length: 255 })
   passwordHash!: string;
 
-  @Column({ type: "varchar", length: 100 })
-  firstName!: string;
+  @Column({ type: "varchar", length: 100, nullable: true })
+  firstName!: string | null;
 
-  @Column({ type: "varchar", length: 100 })
-  lastName!: string;
+  @Column({ type: "varchar", length: 100, nullable: true })
+  lastName!: string | null;
 
   @Column({ type: "varchar", nullable: true })
   avatar!: string | null;
