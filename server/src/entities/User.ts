@@ -22,7 +22,7 @@ export class User {
   @Column({ type: "varchar", length: 50, unique: true })
   username!: string;
 
-  @Column({ type: "varchar", length: 255 })
+  @Column({ type: "varchar" })
   passwordHash!: string;
 
   @Column({ type: "varchar", length: 100, nullable: true })
