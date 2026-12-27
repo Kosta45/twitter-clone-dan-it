@@ -11,7 +11,24 @@ export const postService = {
   },
 
   async getById(id: number) {
-    return postRepository.findById(id);
+    const post = await postRepository.findById(id);
+
+    if (!post) {
+      throw new Error("Post not found.");
+    }
+
+    return {
+      id: post.id,
+      title: post.title,
+      text: post.text,
+      imageUrl: post.imageUrl,
+      createdAt: post.createdAt,
+      updatedAt: post.updatedAt,
+      user: {
+        id: post.user.id,
+        email: post.user.email,
+      },
+    };
   },
 
   async create(data: Omit<CreatePostData, "user">, userId: number) {
